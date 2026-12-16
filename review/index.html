@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang='en-GB'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>How did we do? | The 3R Clinic</title>
+<meta name='robots' content='noindex, nofollow'>
+<link rel='icon' href='/images/logo-3r-green.png'>
+<link href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Karla:wght@400;500;600;700&display=swap' rel='stylesheet'>
+<style>
+:root{--ink:#26301F;--moss:#3F4A34;--olive:#7D8C5C;--olive2:#5F6D43;--clay:#B8623C;--gold:#CF9445;--cream:#FBF9F3;--linen:#F6F3EA;--sand:#D8D0BB}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:var(--linen);color:var(--ink);font-family:'Karla',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:28px 20px 40px;background-image:radial-gradient(circle at 15% 0%,rgba(125,140,92,.14),transparent 45%),radial-gradient(circle at 100% 100%,rgba(207,148,69,.12),transparent 40%)}
+.card{width:100%;max-width:440px;margin:auto 0;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:34px;text-decoration:none}.brand img{height:52px}.brand b{font-family:'Fraunces',serif;font-weight:500;font-size:26px;text-align:left;line-height:1;color:var(--ink)}.brand small{display:block;font-family:'Karla';font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--olive);margin-top:5px}
+h1{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(42px,11vw,60px);line-height:1;margin:0;letter-spacing:-.01em}h1 em{font-style:italic;color:var(--clay)}
+p{color:var(--moss);font-size:17px;line-height:1.55;margin:16px 0 0}
+.stars{display:flex;justify-content:center;gap:6px;margin:30px 0 8px}
+.stars button{background:none;border:0;padding:4px;cursor:pointer;width:58px;height:58px;color:var(--sand);transition:transform .2s,color .15s}.stars button svg{width:100%;height:100%}.stars button.on{color:var(--gold)}.stars button:hover{transform:scale(1.08)}.stars button:focus-visible{outline:3px solid var(--olive);outline-offset:2px;border-radius:6px}
+.hint{font-size:13px;color:var(--olive2);letter-spacing:.06em}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;padding:18px 22px;border-radius:999px;background:var(--olive);color:var(--cream);text-decoration:none;margin-top:22px}.btn:hover{background:var(--olive2)}
+form{display:none;text-align:left;margin-top:26px;background:var(--cream);border:1px solid var(--sand);border-radius:18px;color:var(--ink);padding:24px;gap:14px}form.show{display:grid}
+label{display:grid;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--moss)}
+input,textarea{font:inherit;font-size:17px;font-weight:500;color:var(--ink);border:0;border-bottom:2px solid rgba(38,48,31,.2);background:transparent;padding:8px 0;border-radius:0}input:focus,textarea:focus{outline:none;border-color:var(--olive)}textarea{min-height:100px;resize:vertical}
+form .btn{margin-top:6px;background:var(--clay)}form .btn:hover{background:#9f5332}
+.alt{display:none;margin-top:18px;font-size:14px;color:var(--olive2)}.alt.show{display:block}.alt a{color:var(--ink)}
+.done{display:none}.done.show{display:block}
+.foot{margin-top:36px;font-size:12px;color:var(--olive2);letter-spacing:.04em}
+</style>
+</head>
+<body>
+<main class='card'>
+<a class='brand' href='/'><img src='/images/logo-3r-green.png' alt='The 3R Clinic logo'><b>The 3R Clinic<small>Ayurveda · Northwood</small></b></a>
+<section id='ask'>
+<h1>How did <em>we</em> do?</h1>
+<p id='lead'>Thank you for visiting The 3R Clinic. Tap a star to tell Meera how your consultation went. It takes ten seconds.</p>
+<div class='stars' role='group' aria-label='Rate your visit from 1 to 5 stars' id='stars'></div>
+<div class='hint' id='hint'>Tap a star</div>
+<a class='btn' id='gbtn' style='display:none' href='#'>Post your review on Google</a>
+<form id='fb' novalidate>
+<strong style='font-family:Fraunces,serif;font-size:22px;font-weight:500'>Sorry it wasn&#39;t perfect.</strong>
+<span style='font-size:15px;color:var(--moss);line-height:1.5'>Tell Meera what could have been better and she will get back to you personally.</span>
+<label>Your name<input name='name' autocomplete='name'></label>
+<label>Phone<input name='phone' type='tel' autocomplete='tel'></label>
+<label>What could we do better?<textarea name='msg'></textarea></label>
+<button class='btn' type='submit'>Send to Meera on WhatsApp</button>
+</form>
+<div class='alt' id='alt'>You can also <a id='galt' href='#' rel='noopener'>leave a review on Google</a> instead.</div>
+</section>
+<section class='done' id='done'>
+<h1>Thank <em>you.</em></h1>
+<p>Meera will be in touch shortly. If WhatsApp didn&#39;t open, call or text the clinic on <a href='tel:07417401256' style='color:var(--clay)'>07417 401256</a> or email <a href='mailto:the3rclinic@gmail.com' style='color:var(--clay)'>the3rclinic@gmail.com</a>.</p>
+</section>
+<div class='foot'>The 3R Clinic · Remove · Restore · Rejuvenate</div>
+</main>
+<script>
+(function(){
+var GOOGLE='https://www.google.com/maps/place/data=!4m3!3m2!1s0x48766bd9cad6f361:0xad731ae5b7a3c837!12e1';
+var WA='447417401256';
+var q=new URLSearchParams(location.search),who=(q.get('n')||'').replace(/[^A-Za-z\- ']/g,'').slice(0,30);
+if(who){document.getElementById('lead').textContent='Thank you '+who+'. Tap a star to tell Meera how your consultation went. It takes ten seconds.'}
+document.getElementById('galt').href=GOOGLE;
+var wrap=document.getElementById('stars'),star='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+var btns=[];for(var i=1;i<=5;i++){(function(n){var b=document.createElement('button');b.type='button';b.innerHTML=star;b.setAttribute('aria-label',n+(n>1?' stars':' star'));b.onmouseenter=function(){paint(n)};b.onmouseleave=function(){paint(sel)};b.onclick=function(){pick(n)};wrap.appendChild(b);btns.push(b)})(i)}
+var sel=0;function paint(n){btns.forEach(function(b,i){b.classList.toggle('on',i<n)})}
+function pick(n){sel=n;paint(n);var good=n>=4;
+ document.getElementById('hint').textContent=good?'Thank you! One more tap:':'Thank you for being honest';
+ var g=document.getElementById('gbtn');g.href=GOOGLE;g.style.display=good?'flex':'none';
+ document.getElementById('fb').classList.toggle('show',!good);document.getElementById('alt').classList.toggle('show',!good);
+ if(good){setTimeout(function(){location.href=GOOGLE},700)}}
+document.getElementById('fb').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+ var t='Feedback from the review page ('+sel+' star'+(sel>1?'s':'')+')\nName: '+f.name.value+'\nPhone: '+f.phone.value+'\n\n'+f.msg.value;
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank');
+ document.getElementById('ask').style.display='none';document.getElementById('done').classList.add('show')});
+})();
+</script>
+</body>
+</html>
